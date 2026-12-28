@@ -113,9 +113,9 @@ pub const BAYU: Dev = Dev {
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
-    <img src="assets/stats-dark.svg" alt="GitHub Snapshot" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snapshot-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/snapshot-light.svg" />
+    <img src="assets/snapshot-dark.svg" alt="GitHub Snapshot" width="100%" />
   </picture>
 </p>
 

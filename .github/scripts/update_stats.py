@@ -117,7 +117,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stats = collect_stats(USERNAME)
     for mode in ("dark", "light"):
-        out_path = OUT_DIR / f"stats-{mode}.svg"
+        out_path = OUT_DIR / f"snapshot-{mode}.svg"
         out_path.write_text(render_svg(stats, mode), encoding="utf-8", newline="\n")
         print(f"Wrote {out_path}")
     print(json.dumps(stats, indent=2))
