@@ -1,52 +1,96 @@
 name: Auto commit
 
 on:
-
-  push:
-    branches:
-      - master
-      
   schedule:
-  - cron: "0 7,8 * * 1,2,3,4"
+    - cron: '0 7,8 * * 1,2,3,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   auto_commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3      
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-         persist-credentials: false
-         fetch-depth: 0
+          fetch-depth: 0
 
       - name: Modify last update
         run: |
-          d=`date '+%Y-%m-%dT%H:%M:%SZ'`
-          echo $d > LAST_UPDATED
-          
-      - name: Commit changes
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > LAST_UPDATED
+
+      - name: Pick unique commit message
+        id: msg
         run: |
-          git config --local user.email "bayurifkialgh@gmail.com"
+          python3 - <<'EOF'
+          import json, os, random, urllib.request
+
+          fallback_quotes = [
+              "Make it work, make it right, make it fast. — Kent Beck",
+              "First, solve the problem. Then, write the code. — John Johnson",
+              "Simplicity is the soul of efficiency. — Austin Freeman",
+              "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. — Martin Fowler",
+              "Deleted code is debugged code. — Jeff Sickel",
+              "Talk is cheap. Show me the code. — Linus Torvalds",
+              "It works on my machine.™",
+              "Premature optimization is the root of all evil. — Donald Knuth",
+              "Fix the cause, not the symptom. — Steve Maguire",
+              "Code is like humor. When you have to explain it, it's bad. — Cory House",
+              "Weeks of coding can save you hours of planning.",
+              "A good commit message explains why, not what.",
+              "Stay curious, ship small, iterate fast.",
+              "Good software, like wine, takes time. — Joel Spolsky",
+              "Before software can be reusable it first has to be usable. — Ralph Johnson",
+              "Testing leads to failure, and failure leads to understanding. — Burt Rutan",
+              "One machine can do the work of fifty ordinary men. No machine can do the work of one extraordinary man. — Elbert Hubbard",
+              "The best error message is the one that never shows up. — Thomas Fuchs",
+              "Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live. — John Woods",
+              "Programming isn't about what you know; it's about what you can figure out. — Chris Pine",
+              "If debugging is the process of removing bugs, then programming must be the process of putting them in. — Edsger Dijkstra",
+              "Ship it before it's perfect, then make it better.",
+              "Clean code always looks like it was written by someone who cares. — Robert C. Martin",
+              "Every great developer you know got there by solving problems they were unqualified to solve. — Patrick McKenzie",
+          ]
+
+          prefixes = ["chore(bot)", "daily(log)", "chore(pulse)", "bot(note)"]
+          quote = None
+          try:
+              req = urllib.request.Request(
+                  "https://dummyjson.com/quotes/random",
+                  headers={"User-Agent": "bayurifkialghifari-autocommit"},
+              )
+              with urllib.request.urlopen(req, timeout=5) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+                  q = (data.get("quote") or "").strip().replace("\n", " ")
+                  a = (data.get("author") or "").strip()
+                  if q and len(q) <= 160:
+                      quote = f"{q} — {a}" if a else q
+          except Exception:
+              pass
+
+          if not quote:
+              quote = random.choice(fallback_quotes)
+
+          prefix = random.choice(prefixes)
+          message = f"{prefix}: {quote}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"message<<EOF_MSG\n{message}\nEOF_MSG\n")
+          print("Selected:", message)
+          EOF
+
+      - name: Commit and push
+        env:
+          COMMIT_MSG: ${{ steps.msg.outputs.message }}
+        run: |
+          if git diff --quiet LAST_UPDATED; then
+            echo "Nothing to commit."
+            exit 0
+          fi
           git config --local user.name "bayurifkialghifari"
-          git add -A
-          
-          arr[0]="chore(bot): 😂 auto commit"
-          arr[1]="chore(bot): 😱 auto commit"
-          arr[2]="chore(bot): 👿 auto commit"
-          arr[3]="chore(bot): 💩 auto commit"
-          arr[4]="chore(bot): 🙏 auto commit"
-          arr[5]="chore(bot): 🙈 auto commit"
-          arr[6]="chore(bot): 🐐 auto commit"
-          arr[7]="chore(bot): 🤖 auto commit"
-          arr[8]="chore(bot): 🟩 auto commit"
-          arr[9]="chore(bot): 👻 auto commit"
-          
-          rand=$[$RANDOM % ${#arr[@]}]
-          
-          git commit -m "${arr[$rand]}"
-          
-      - name: GitHub Push
-        uses: ad-m/github-push-action@v0.6.0
-        with:
-          force: true
-          directory: "."
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          git config --local user.email "bayurifkialgh@gmail.com"
+          git add LAST_UPDATED
+          git commit -m "$COMMIT_MSG"
+          git pull --rebase origin master
+          git push origin master
