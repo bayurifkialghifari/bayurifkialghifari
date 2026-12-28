@@ -35,7 +35,7 @@ jobs:
           fi
           msgs=(
             "chore(stats): fresh numbers, same grind"
-            "chore(stats): synced stars, repos & language chart"
+            "chore(stats): synced stars, repos & followers"
             "chore(stats): keep the Bento cards honest"
             "chore(stats): daily snapshot from GitHub API"
             "chore(stats): another day, another SVG refresh"

@@ -1,10 +1,19 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img src="assets/banner-dark.svg" alt="Bayu Rifki Alghifari — Full-Stack Web Developer & Offline-First Tools Builder" width="100%" />
-  </picture>
-</p>
+```rust
+pub const BAYU: Dev = Dev {
+    name: "Bayu Rifki Alghifari",
+    username: "bayurifkialghifari",
+    role: "Full-stack web developer & offline-first tools builder",
+    city: "Bandung, Indonesia (UTC+07:00)",
+    lang: &["id", "en"],
+    status: "open to new opportunities",
+    focus: &[
+        "🌐 Full-stack web (Laravel, Vue/Nuxt, TypeScript, Node.js)",
+        "📱 Offline-first Android apps (Kotlin)",
+        "🦀 Local-first desktop tools (Rust)",
+        "🛠️ Self-hosting, DNS & networking utilities",
+    ],
+};
+```
 
 <p align="center">
   <samp>
@@ -15,12 +24,6 @@
     <a href="mailto:bayurifkialgh@gmail.com">email</a>
   </samp>
 </p>
-
----
-
-### About
-
-Full-stack web developer based in **Bandung, Indonesia**, working mostly with **Laravel**, **Vue/Nuxt**, **TypeScript**, and **Node.js**. Lately, I've been building **offline-first Android apps** in Kotlin and **local-first desktop tools** in Rust — small, focused software that works without depending on the cloud.
 
 ---
 
@@ -97,14 +100,6 @@ Full-stack web developer based in **Bandung, Indonesia**, working mostly with **
 
 ### Tech Stack
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php,laravel,ts,js,vue,nuxtjs,astro,alpinejs,tailwind,nodejs,nestjs,express,kotlin,rust,go,python,fastapi,mysql,redis,docker,linux,nginx&perline=11&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=php,laravel,ts,js,vue,nuxtjs,astro,alpinejs,tailwind,nodejs,nestjs,express,kotlin,rust,go,python,fastapi,mysql,redis,docker,linux,nginx&perline=11&theme=light" />
-    <img src="https://skillicons.dev/icons?i=php,laravel,ts,js,vue,nuxtjs,astro,alpinejs,tailwind,nodejs,nestjs,express,kotlin,rust,go,python,fastapi,mysql,redis,docker,linux,nginx&perline=11&theme=dark" alt="Tech Stack" />
-  </picture>
-</p>
-
 | Area | Tools |
 | :--- | :--- |
 | **Web & Frontend** | TypeScript, JavaScript, Vue.js, Nuxt, Astro, Alpine.js, Tailwind CSS |
@@ -120,7 +115,7 @@ Full-stack web developer based in **Bandung, Indonesia**, working mostly with **
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
-    <img src="assets/stats-dark.svg" alt="GitHub Statistics & Top Languages" width="100%" />
+    <img src="assets/stats-dark.svg" alt="GitHub Snapshot" width="100%" />
   </picture>
 </p>
 
@@ -131,5 +126,5 @@ Full-stack web developer based in **Bandung, Indonesia**, working mostly with **
 ---
 
 <p align="center">
-  <samp>open to new opportunities &amp; interesting collaborations — say hi at <a href="mailto:bayurifkialgh@gmail.com">bayurifkialgh@gmail.com</a></samp>
+  <samp>open to new opportunities &amp; interesting collaborations — say hi on <a href="https://t.me/bayurifkialgh">Telegram (@bayurifkialgh)</a></samp>
 </p>
